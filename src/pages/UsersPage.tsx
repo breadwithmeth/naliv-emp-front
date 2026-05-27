@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Card,
+  Checkbox,
   Drawer,
   Form,
   Input,
@@ -278,7 +279,12 @@ export function UsersPage() {
         footer={null}
         destroyOnClose
       >
-        <Form layout="vertical" form={createForm} onFinish={handleCreate}>
+        <Form
+          layout="vertical"
+          form={createForm}
+          onFinish={handleCreate}
+          initialValues={{ requireOtp: true }}
+        >
           <Form.Item label="Email" name="email" rules={[{ required: true, type: 'email' }]}>
             <Input placeholder="name@example.com" />
           </Form.Item>
@@ -293,6 +299,9 @@ export function UsersPage() {
           </Form.Item>
           <Form.Item label="Роль" name="role"> 
             <Input placeholder="ADMIN / SUPERVISOR / ..." />
+          </Form.Item>
+          <Form.Item name="requireOtp" valuePropName="checked">
+            <Checkbox>Требовать настройку OTP</Checkbox>
           </Form.Item>
           <Button type="primary" htmlType="submit" block>
             Создать

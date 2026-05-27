@@ -55,6 +55,7 @@ export type UserPayload = {
   departmentId?: string
   positionId?: string
   trackerTid?: string
+  requireOtp?: boolean
 }
 
 export type TeamPayload = { name: string }
